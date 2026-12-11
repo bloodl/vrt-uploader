@@ -1,5 +1,13 @@
 # Changes
 
+## 1.17.2 — 2026-12-11
+
+- A loot file the game makes after the uploader was set up is found at the next start, and about every ten minutes while it runs. Until now it was found only when a saved file had gone missing, so a guild that set the uploader up before its first raid in a new game never sent that game's loot. Files named with `--file` stay the only ones sent, for a list given from this version on.
+
+## 1.17.1 — 2026-12-11, released with 1.17.2
+
+- The guild roster and bank go before each character's reads, so a raider only in the game's guild list is filed in the same pass. A roster filed asks again for what was refused as not in the list. An older read of a roster or bank from a second account is not sent again.
+
 ## 1.17.0 — 2026-10-20
 
 - One copy runs at a time: a lock in the settings folder, kept across every hand-over to a new version.

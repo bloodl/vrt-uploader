@@ -16,7 +16,7 @@ try { isSea = require("node:sea").isSea(); } catch { /* an older node: a script,
 // the program inside and swapped executables; it updates itself into the launcher once and is then this.
 const underLauncher = isSea && !!process.env.VRT_LAUNCHER;
 
-const VERSION = "1.17.0"; // 1.17.0: one copy at a time (a lock, every hand-over), --status says whether it runs and what it last sent; a failed upload is tried again (30 s, 2 min, then every 10 min) where it waited for the next logout, and an addon read the site could not take goes again at the next look; the site records every loot upload per account, folder and addon; a look walks the WoW folders once and parses a saved file only when the game saved it; the log is capped; on a Mac: the WoW folders, the .cjs guild link, a login agent (launchd) and its updates · 1.16.1: CEPGP's loot is read where current CEPGP keeps it, CEPGP.Traffic (its builds for TBC and Anniversary save no TRAFFIC, so a CEPGP guild's loot never reached the site) · 1.16.0: LootReserve's won rolls are sent too — kept with each character, filed per character; a MonolithDKP or CommunityDKP file brings its DKP table with its loot, for the guild's points beside the priority; a Gargul win carries the soft-reserve list it was won from, so the site closes that raid's reserve; an uploader set up before takes LootReserve's files at its next start, the files an officer chose staying as chosen · 1.15.1: each loot file says which game's folder it sits in (_anniversary_, _classic_era_ …) — every WoW game keeps its own loot history, and the site now files them apart and leaves another game's out, where one account's files from two games used to overwrite each other · 1.15.0: both ways — the guild's loot history comes back into RCLootCouncil: the awards the site holds and this PC's RCLootCouncil history lacks (a raid missed, or looted on another computer) go into the addon's inbox, and the addon adds them at the next /reload; the upload carries each RCLootCouncil entry whole · 1.14.1: the standings carry why a raider is off the board (the attendance bar, auto-inactive, the signup gate) for the council column · 1.14.0: the guild's recipes ride into the addon's inbox (the site's union, for the clients that lack them), and a record the addon took from the site or a relay is never sent back · 1.13.0: the exe is a launcher that never changes; the program is vrt-uploader.cjs beside it, and an update replaces that file — no executable is ever downloaded or swapped again · 1.12.6: says, when it registers itself, that the downloaded file is the program and must be kept · 1.12.5: uploads are filed under the character the addon reads for, never the Windows account name (a person's real name, as often as not) — chosen once from the addon's saved variables, kept, --by to choose · 1.12.4: reads the Forever addon's saved variables (VortexRaidToolForever.lua) and writes its inbox into that addon's folder — one uploader for both games · 1.12.3: says its version and by-line on every request (the site lists who runs it, on which build, heard when) and at every start · 1.12.2: after an update the program runs under the file's proper name (Task Manager listed vrt-uploader.new.exe until the next logon) · 1.12.1: one report per character — a character read on two of the PC's accounts (its own reading on one, a copy heard over the guild channel on the other) was reported turn and turn about every look · 1.12.0: keeps itself current — once an hour the hub is asked for the newest build, a newer one is fetched beside this file, checked against its published hash, started with the same settings, and takes this file's name and logon entry; --check-update asks now · 1.11.1: the inbox is written again when an addon update replaced the file with the empty one the addon ships · 1.11.0: the standings go into the inbox for the addon's column in the RCLootCouncil voting frame, and the council's record of each award (candidates, responses, votes) comes out of the game to the site, which tells the guild the why · 1.10.0: the site's wishlists and bank requests go into the addon's Inbox.lua (read at every /reload) every two minutes — the saved variables are never written again, only read · 1.9.2: another addon's file than the guild runs is set aside once the site says so; a file that fails never stops the next; the first run hands over to the background at once; a newer download takes over the logon entry from the old file · 1.9.1: every loot file written this half-year is taken, no "which ones?" question · 1.9.0: a wishlist row carries the raider's Priority (and what was wishlisted, under a token or a recipe) when the site sends it · 1.8.0: the guild bank's request queue INTO the addon (as the wishlists) and a Given pressed in game back OUT to the site · 1.7.0: carries the guild's wishlists INTO the addon (written into its saved variables while the game is closed; the addon shows them on item tooltips to ranks that can promote) · 1.6.1: a guild member on nobody's roster entry has their resist gear filed too (the site says so; no 404 line) · 1.6.0: starts at logon from the user's own Run list (no VBScript, no script host), hides its own window through the OS, --uninstall, the exe carries its own name and version · 1.5.4: a recipes package says which character sent it (addon 0.6.0 answers for every character of the account) · 1.1: Gargul, CEPGP, MonolithDKP and CommunityDKP files · 1.2: the in-game addon's gear and recipes · 1.3: the guild bank · 1.3.1: the addon file found beside a typed loot file · 1.4: any raider's PC · 1.5: no code — a guild-named download, or the hub finds the guild · 1.5.1: a refused report is not asked again until the addon has a new one
+const VERSION = "1.17.2"; // 1.17.2: a loot file the game makes after the setup is found and sent. 1.17.1: the guild roster and bank go before each character's reads, and a roster filed asks again for what was refused. 1.17.0: one copy at a time (a lock, every hand-over), --status says whether it runs and what it last sent; a failed upload is tried again (30 s, 2 min, then every 10 min) where it waited for the next logout, and an addon read the site could not take goes again at the next look; the site records every loot upload per account, folder and addon; a look walks the WoW folders once and parses a saved file only when the game saved it; the log is capped; on a Mac: the WoW folders, the .cjs guild link, a login agent (launchd) and its updates · 1.16.1: CEPGP's loot is read where current CEPGP keeps it, CEPGP.Traffic (its builds for TBC and Anniversary save no TRAFFIC, so a CEPGP guild's loot never reached the site) · 1.16.0: LootReserve's won rolls are sent too — kept with each character, filed per character; a MonolithDKP or CommunityDKP file brings its DKP table with its loot, for the guild's points beside the priority; a Gargul win carries the soft-reserve list it was won from, so the site closes that raid's reserve; an uploader set up before takes LootReserve's files at its next start, the files an officer chose staying as chosen · 1.15.1: each loot file says which game's folder it sits in (_anniversary_, _classic_era_ …) — every WoW game keeps its own loot history, and the site now files them apart and leaves another game's out, where one account's files from two games used to overwrite each other · 1.15.0: both ways — the guild's loot history comes back into RCLootCouncil: the awards the site holds and this PC's RCLootCouncil history lacks (a raid missed, or looted on another computer) go into the addon's inbox, and the addon adds them at the next /reload; the upload carries each RCLootCouncil entry whole · 1.14.1: the standings carry why a raider is off the board (the attendance bar, auto-inactive, the signup gate) for the council column · 1.14.0: the guild's recipes ride into the addon's inbox (the site's union, for the clients that lack them), and a record the addon took from the site or a relay is never sent back · 1.13.0: the exe is a launcher that never changes; the program is vrt-uploader.cjs beside it, and an update replaces that file — no executable is ever downloaded or swapped again · 1.12.6: says, when it registers itself, that the downloaded file is the program and must be kept · 1.12.5: uploads are filed under the character the addon reads for, never the Windows account name (a person's real name, as often as not) — chosen once from the addon's saved variables, kept, --by to choose · 1.12.4: reads the Forever addon's saved variables (VortexRaidToolForever.lua) and writes its inbox into that addon's folder — one uploader for both games · 1.12.3: says its version and by-line on every request (the site lists who runs it, on which build, heard when) and at every start · 1.12.2: after an update the program runs under the file's proper name (Task Manager listed vrt-uploader.new.exe until the next logon) · 1.12.1: one report per character — a character read on two of the PC's accounts (its own reading on one, a copy heard over the guild channel on the other) was reported turn and turn about every look · 1.12.0: keeps itself current — once an hour the hub is asked for the newest build, a newer one is fetched beside this file, checked against its published hash, started with the same settings, and takes this file's name and logon entry; --check-update asks now · 1.11.1: the inbox is written again when an addon update replaced the file with the empty one the addon ships · 1.11.0: the standings go into the inbox for the addon's column in the RCLootCouncil voting frame, and the council's record of each award (candidates, responses, votes) comes out of the game to the site, which tells the guild the why · 1.10.0: the site's wishlists and bank requests go into the addon's Inbox.lua (read at every /reload) every two minutes — the saved variables are never written again, only read · 1.9.2: another addon's file than the guild runs is set aside once the site says so; a file that fails never stops the next; the first run hands over to the background at once; a newer download takes over the logon entry from the old file · 1.9.1: every loot file written this half-year is taken, no "which ones?" question · 1.9.0: a wishlist row carries the raider's Priority (and what was wishlisted, under a token or a recipe) when the site sends it · 1.8.0: the guild bank's request queue INTO the addon (as the wishlists) and a Given pressed in game back OUT to the site · 1.7.0: carries the guild's wishlists INTO the addon (written into its saved variables while the game is closed; the addon shows them on item tooltips to ranks that can promote) · 1.6.1: a guild member on nobody's roster entry has their resist gear filed too (the site says so; no 404 line) · 1.6.0: starts at logon from the user's own Run list (no VBScript, no script host), hides its own window through the OS, --uninstall, the exe carries its own name and version · 1.5.4: a recipes package says which character sent it (addon 0.6.0 answers for every character of the account) · 1.1: Gargul, CEPGP, MonolithDKP and CommunityDKP files · 1.2: the in-game addon's gear and recipes · 1.3: the guild bank · 1.3.1: the addon file found beside a typed loot file · 1.4: any raider's PC · 1.5: no code — a guild-named download, or the hub finds the guild · 1.5.1: a refused report is not asked again until the addon has a new one
 const HUB = "https://vortexraidtool.com"; // where the guilds live; --hub for a hub of your own
 // Every request says which build this is and who runs it (1.12.3): the site keeps a note per uploader — version,
 // heard when, what it last did — so an officer sees who runs it and who is behind without asking anyone.
@@ -156,7 +156,7 @@ async function main() {
   if (lockHeld) statusStart(); // the copy that holds the lock says what it does in status.json (1.17.0, --status reads it)
   say(`vrt-uploader ${VERSION}${isSea ? "" : " (script)"} — settings and log in ${cfgDir}`);
   if (flag("--code")) { const d = decodeCode(flag("--code")); if (!d) { say("That upload code doesn't look right."); process.exit(1); } Object.assign(cfg, d); }
-  if (flags("--file").length) cfg.files = flags("--file");
+  if (flags("--file").length) { cfg.files = flags("--file"); cfg.filesPicked = true; } // picked by hand: no other file is added (1.17.2)
   if (cfg.file && !cfg.files) { cfg.files = [cfg.file]; delete cfg.file; } // settings from an older version
   if (flag("--realm")) cfg.realm = flag("--realm");
   if (flag("--by")) cfg.by = flag("--by");
@@ -317,9 +317,9 @@ async function main() {
     }
     return out;
   };
-  // A set-up uploader, at each start: LootReserve's files (1.16.0, the one kind an older version could not find), and,
-  // when a saved file is not there right now, any loot file written this half-year that no saved file which is there
-  // stands for (the game moved to another folder or drive), by the setup's own rule, each said once. A saved file is
+  // A set-up uploader, at each start: any loot file written this half-year that no saved file which is there stands for,
+  // by the setup's own rule, each said once. Until 1.17.2 only when a saved file was missing, so a game begun after the
+  // setup was never sent (11 December 2026: a guild's first Forever raid). A saved file is
   // never dropped for not being there (1.17.0): a drive under /Volumes or a USB drive not mounted yet at login, or
   // unplugged for a while, keeps its file's place, and that file is sent once it is back. Until 1.17.0 one saved file
   // missing at a start made the whole list what was found then, and a drive's file was gone from the settings for good.
@@ -331,7 +331,7 @@ async function main() {
   if (cfg.files?.length && !flags("--file").length) {
     const here = cfg.files.filter(isThere);
     const found = findSavedVariables();
-    const fresh = oneEach(recentOf(found.filter((f) => (here.length !== cfg.files.length || systemOf(f) === "lootreserve") && !cfg.files.some((s) => samePath(s, f)))), here);
+    const fresh = oneEach(recentOf(found.filter((f) => (!cfg.filesPicked || here.length !== cfg.files.length || systemOf(f) === "lootreserve") && !cfg.files.some((s) => samePath(s, f)))), here);
     if (fresh.length) { cfg.files = [...cfg.files, ...fresh]; saveCfg(cfg); for (const f of fresh) say(`a new loot file found: ${f} (${labelOfFile(f)}, account ${accountOf(f)}) — sent from now on`); }
     // Not one saved file is there and nothing was found in its place (the game moved somewhere the finder does not
     // look, a drive away): in a window, ask where the file is now, as a first run does — which is what versions
@@ -571,6 +571,9 @@ async function main() {
   // scan (a new stamp) or this uploader starts again. Kept in memory on purpose — a raider joining the roster
   // is filed at the next start, and nothing is asked about every thirty seconds in the meantime.
   const refused = new Map();
+  // The reads refused as not on the roster nor in the guild list, by the site that said so: a guild roster filed to that
+  // site may take them, so it asks for each once more (1.17.1). No other refusal changes with the list.
+  const unlisted = new Map();
   // Only the site's own no is final (finding 14): a 5xx or a 429 is tried again at the next look, where it was set
   // aside until the addon's next scan.
   const finalNo = (r) => r.status < 500 && r.status !== 429;
@@ -598,6 +601,45 @@ async function main() {
       const own = [...picked].filter(([, { mine }]) => mine.own).sort((a, b) => stampOf(b[1].mine).localeCompare(stampOf(a[1].mine)))[0];
       if (own) { cfg.by = String(own[0]).slice(0, 24); runsAs = cfg.by; saveCfg(cfg); say(`uploads are filed under ${cfg.by} from now on (--by <name> to choose another)`); }
     }
+    // The guild roster and bank go first (1.17.1): the site takes a character's gear and recipes from a raider in the
+    // game's guild list, and a list filed after them in the same pass had refused them (13 November 2026: a Forever
+    // guild's first roster, and the guild master's own gear refused in that pass).
+    for (const [file, db] of dbs) {
+      // The guild roster as the game lists it (addon 0.5.3): one snapshot per guild, sent once per read. The site
+      // files nothing from it by itself — it shows the officers which characters it does not know.
+      for (const [guild, gr] of Object.entries(db?.guildRoster ?? {})) {
+        if (!gr || typeof gr !== "object" || !gr.members || !gr.at) continue;
+        const key = `guild roster:${guild}@${gr.realm ?? ""}`;
+        // Only a read newer than the one filed (1.17.1): two accounts' files on one PC hold the same guild's roster with
+        // their own stamps, and each was filed in turn at every look. The stamps are "YYYY-MM-DD HH:MM", so text order is
+        // time order. shortcut: the hour the clocks go back skips a read stamped in it, until the clock passes the last.
+        if ((cfg.sent[key] ?? "") >= gr.at || refused.get(key) === gr.at) continue;
+        const t = target({ version: gr.version, flavour: flavourOf(file) });
+        const r = await fetch(`${t.server}/api/guild/report`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: t.token, by: cfg.by, character: gr.by, guild, at: gr.at, realm: gr.realm ?? null, version: gr.version ?? null, members: list(gr.members) }) });
+        const j = await r.json().catch(() => ({}));
+        noteRead(key, { who: guild, what: "guild roster", read: gr.at, result: r.ok ? "filed" : finalNo(r) ? "refused" : "failed", ...(r.ok ? {} : { said: j.error ?? `HTTP ${r.status}` }) });
+        if (!r.ok) { if (finalNo(r)) refused.set(key, gr.at); say(refusedLine(`${guild}'s roster`, j, t) ?? `${guild}: the bot refused the guild roster read (${j.error ?? `HTTP ${r.status}`})`); continue; }
+        cfg.sent[key] = gr.at;
+        // A list just filed may take a character's read the site refused before: each is asked once more, in this pass.
+        for (const [k, server] of unlisted) if (server === t.server) { refused.delete(k); unlisted.delete(k); }
+        posted++;
+        say(`${t.routed ? "→ " + t.guild + ": " : ""}${guild}: guild roster filed — ${j.members} character(s), ${j.unmatched} not on the site's roster, read ${gr.at}`);
+      }
+      // The guild bank, read by whoever opened it on this PC (addon 0.5): one snapshot per guild, sent once per read.
+      for (const [guild, bank] of Object.entries(db?.guildBank ?? {})) {
+        if (!bank || typeof bank !== "object" || !bank.items || !bank.at) continue;
+        const key = `guild bank:${guild}@${bank.realm ?? ""}`;
+        if ((cfg.sent[key] ?? "") >= bank.at || refused.get(key) === bank.at) continue; // only a newer read, as the roster
+        const t = target({ version: bank.version, flavour: flavourOf(file) });
+        const r = await fetch(`${t.server}/api/bank/report`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: t.token, by: cfg.by, character: bank.by, guild, at: bank.at, realm: bank.realm ?? null, version: bank.version ?? null, gold: bank.gold ?? null, tabs: bank.covered ?? bank.tabs ?? null, items: bank.items }) });
+        const j = await r.json().catch(() => ({}));
+        noteRead(key, { who: guild, what: "guild bank", read: bank.at, result: r.ok ? "filed" : finalNo(r) ? "refused" : "failed", ...(r.ok ? {} : { said: j.error ?? `HTTP ${r.status}` }) });
+        if (!r.ok) { if (finalNo(r)) refused.set(key, bank.at); say(refusedLine(`${guild}'s bank`, j, t) ?? `${guild}: the bot refused the guild bank read (${j.error ?? `HTTP ${r.status}`})`); continue; }
+        cfg.sent[key] = bank.at;
+        posted++;
+        say(`${t.routed ? "→ " + t.guild + ": " : ""}${guild}: guild bank filed — ${j.items} item(s)${j.gold != null ? `, ${Math.floor(j.gold / 10000)}g` : ""}, read ${bank.at}${bank.covered && bank.tabs && bank.covered < bank.tabs ? ` (${bank.covered} of ${bank.tabs} tabs)` : ""}`);
+      }
+    }
     for (const [character, { mine, file }] of picked) {
       const was = cfg.sent[character] ?? {};
       const t = target({ version: mine.version, flavour: flavourOf(file) });
@@ -607,6 +649,7 @@ async function main() {
         const r = await fetch(`${t.server}${path}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: t.token, by: cfg.by, character, version: mine.version ?? null, realm: mine.realm ?? null, ...body }) });
         const j = await r.json().catch(() => ({}));
         if (!r.ok && finalNo(r)) refused.set(`${character}:${what}`, stamp);
+        if (r.status === 404) unlisted.set(`${character}:${what}`, t.server); else unlisted.delete(`${character}:${what}`);
         noteRead(`${character}:${what}`, { who: character, what, read: stamp, result: r.ok ? "filed" : finalNo(r) ? "refused" : "failed", ...(r.ok ? {} : { said: r.status === 404 ? "not on the roster" : j.error ?? `HTTP ${r.status}` }) });
         if (r.status === 409 && refusedLine(character, j, t)) { say(refusedLine(character, j, t)); return; }
         if (r.status === 404) { say(`${character}: not on ${t.routed ? t.guild + "'s" : "the"} roster and not in its guild list, so the addon's ${what} were not filed`); return; }
@@ -621,37 +664,6 @@ async function main() {
       // the site has the first-hand one, or will hear it from the character's own client (1.14.0).
       if (mine.from === "site" || mine.from === "relay") continue;
       if (mine.recipes && Object.keys(mine.recipes).length) await post("/api/recipes/report", { professions: mine.recipes, via: mine.via ?? null }, mine.recipesAt, "recipes");
-    }
-    for (const [file, db] of dbs) {
-      // The guild roster as the game lists it (addon 0.5.3): one snapshot per guild, sent once per read. The site
-      // files nothing from it by itself — it shows the officers which characters it does not know.
-      for (const [guild, gr] of Object.entries(db?.guildRoster ?? {})) {
-        if (!gr || typeof gr !== "object" || !gr.members || !gr.at) continue;
-        const key = `guild roster:${guild}@${gr.realm ?? ""}`;
-        if (cfg.sent[key] === gr.at || refused.get(key) === gr.at) continue;
-        const t = target({ version: gr.version, flavour: flavourOf(file) });
-        const r = await fetch(`${t.server}/api/guild/report`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: t.token, by: cfg.by, character: gr.by, guild, at: gr.at, realm: gr.realm ?? null, version: gr.version ?? null, members: list(gr.members) }) });
-        const j = await r.json().catch(() => ({}));
-        noteRead(key, { who: guild, what: "guild roster", read: gr.at, result: r.ok ? "filed" : finalNo(r) ? "refused" : "failed", ...(r.ok ? {} : { said: j.error ?? `HTTP ${r.status}` }) });
-        if (!r.ok) { if (finalNo(r)) refused.set(key, gr.at); say(refusedLine(`${guild}'s roster`, j, t) ?? `${guild}: the bot refused the guild roster read (${j.error ?? `HTTP ${r.status}`})`); continue; }
-        cfg.sent[key] = gr.at;
-        posted++;
-        say(`${t.routed ? "→ " + t.guild + ": " : ""}${guild}: guild roster filed — ${j.members} character(s), ${j.unmatched} not on the site's roster, read ${gr.at}`);
-      }
-      // The guild bank, read by whoever opened it on this PC (addon 0.5): one snapshot per guild, sent once per read.
-      for (const [guild, bank] of Object.entries(db?.guildBank ?? {})) {
-        if (!bank || typeof bank !== "object" || !bank.items || !bank.at) continue;
-        const key = `guild bank:${guild}@${bank.realm ?? ""}`;
-        if (cfg.sent[key] === bank.at || refused.get(key) === bank.at) continue;
-        const t = target({ version: bank.version, flavour: flavourOf(file) });
-        const r = await fetch(`${t.server}/api/bank/report`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: t.token, by: cfg.by, character: bank.by, guild, at: bank.at, realm: bank.realm ?? null, version: bank.version ?? null, gold: bank.gold ?? null, tabs: bank.covered ?? bank.tabs ?? null, items: bank.items }) });
-        const j = await r.json().catch(() => ({}));
-        noteRead(key, { who: guild, what: "guild bank", read: bank.at, result: r.ok ? "filed" : finalNo(r) ? "refused" : "failed", ...(r.ok ? {} : { said: j.error ?? `HTTP ${r.status}` }) });
-        if (!r.ok) { if (finalNo(r)) refused.set(key, bank.at); say(refusedLine(`${guild}'s bank`, j, t) ?? `${guild}: the bot refused the guild bank read (${j.error ?? `HTTP ${r.status}`})`); continue; }
-        cfg.sent[key] = bank.at;
-        posted++;
-        say(`${t.routed ? "→ " + t.guild + ": " : ""}${guild}: guild bank filed — ${j.items} item(s)${j.gold != null ? `, ${Math.floor(j.gold / 10000)}g` : ""}, read ${bank.at}${bank.covered && bank.tabs && bank.covered < bank.tabs ? ` (${bank.covered} of ${bank.tabs} tabs)` : ""}`);
-      }
     }
     if (posted) saveCfg(cfg);
   };
@@ -745,7 +757,16 @@ async function main() {
     busy = true;
     try { await look(); } finally { busy = false; }
   }, (Number(process.env.VRT_UPLOADER_EVERY) || 30) * 1000);
+  let looks = 0;
   async function look() {
+    // A loot file the game has made since the start (1.17.2), about every ten minutes; a second copy of a saved one is not new.
+    if (!cfg.filesPicked && ++looks % 20 === 0) {
+      try {
+        const held = new Set(cfg.files.map(keyOf));
+        const fresh = oneEach(recentOf(findSavedVariables().filter((f) => !held.has(keyOf(f)))));
+        if (fresh.length) { cfg.files = [...cfg.files, ...fresh]; saveCfg(cfg); for (const f of fresh) say(`a new loot file found: ${f} (${labelOfFile(f)}, account ${accountOf(f)}) — sent from now on`); }
+      } catch { /* a folder changing under it: the next time */ }
+    }
     const send = newestEach(cfg.files); // the newest of each account, game and addon among the files that are there
     for (const f of cfg.files) {
       try {

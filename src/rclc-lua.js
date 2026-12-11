@@ -126,6 +126,10 @@ const SUBTYPES = {
 export function rowsFromSavedVariables(luaText, realmFilter = "") {
   const db = extractLootDb(luaText);
   if (!db) throw new Error("no RCLootCouncilLootDB table in this file");
+  return rowsFromLootDb(db, realmFilter);
+}
+/** The same out of the history already read: { factionrealm: { realm: { player: [entries] } } }. */
+export function rowsFromLootDb(db, realmFilter = "") {
   const rf = flatRealm(realmFilter);
   const rows = [];
   for (const [realmKey, playersTbl] of Object.entries(db?.factionrealm ?? {})) {
