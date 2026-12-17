@@ -1,5 +1,10 @@
 # Changes
 
+## 1.18.0 — 2026-12-17
+
+- The soft reserves made on the guild's site go into the addon's inbox, so a raid leader can start the night's reserves from them in the game.
+- The addon's auto loot setup goes both ways: an officer's change in the game reaches the site, and the site's setup reaches every officer's game. The newest change wins.
+
 ## 1.17.2 — 2026-12-11
 
 - A loot file the game makes after the uploader was set up is found at the next start, and about every ten minutes while it runs. Until now it was found only when a saved file had gone missing, so a guild that set the uploader up before its first raid in a new game never sent that game's loot. Files named with `--file` stay the only ones sent, for a list given from this version on.
